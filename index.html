@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little Christmas note for you 🎄</title>
+<meta name="description" content="Someone made you a Christmas card. Open it.">
+<meta property="og:title" content="A little Christmas note for you 🎄">
+<meta property="og:description" content="Someone made you a Christmas card. Tap to open it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gift.iamfavour.site/">
+<meta property="og:image" content="https://gift.iamfavour.site/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8E0E19">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600,100;1,9..144,500,100;1,9..144,700,100&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-envelope">
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- ============ SCENE 1: ENVELOPE ============ -->
+<section class="scene scene--envelope" id="envelope" aria-label="Your card">
+  <button class="envelope" id="openBtn" type="button" aria-label="Tap to open your card">
+    <span class="envelope__back"></span>
+    <span class="envelope__card">
+      <span class="envelope__to">For <strong class="js-name-or-you">you</strong></span>
+    </span>
+    <span class="envelope__front"></span>
+    <span class="envelope__label">For <strong class="js-name-or-you">you</strong></span>
+    <span class="envelope__flap"></span>
+    <span class="envelope__seal" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><path d="M20 6c2 4 6 5 6 9a6 6 0 0 1-12 0c0-4 4-5 6-9Z" fill="#FFF4E6" opacity=".9"/><circle cx="14" cy="27" r="3.2" fill="#FFF4E6"/><circle cx="20" cy="30" r="3.2" fill="#FFF4E6"/><circle cx="26" cy="27" r="3.2" fill="#FFF4E6"/></svg>
+    </span>
+  </button>
+  <p class="envelope__hint">Tap to open your card <span aria-hidden="true">🔊</span></p>
+</section>
+
+<!-- ============ SCENE 2: CARD ============ -->
+<main class="scene scene--card" id="card" aria-label="Christmas card" hidden>
+  <!-- holly, top-left -->
+  <svg class="holly" viewBox="0 0 220 200" aria-hidden="true">
+    <path d="M10 40c30-8 52 4 70 26-18 4-24 18-22 34-26-10-44-30-48-60Z" fill="#1F4D2B"/>
+    <path d="M10 40c22 14 40 32 48 60" stroke="#123620" stroke-width="3" fill="none"/>
+    <path d="M60 4c-6 30 4 52 26 70 4-18 18-24 34-22-10-26-30-44-60-48Z" fill="#2A6439"/>
+    <path d="M60 4c14 22 32 40 60 48" stroke="#1A4728" stroke-width="3" fill="none"/>
+    <path d="M150 10c-28 6-44 26-48 54 16-8 32-4 42 8 10-24 12-44 6-62Z" fill="#1F4D2B"/>
+    <circle cx="92" cy="84" r="13" fill="#D7263D"/><circle cx="110" cy="96" r="12" fill="#B51C30"/><circle cx="84" cy="104" r="11" fill="#E03A4F"/>
+    <circle cx="88" cy="79" r="3.5" fill="#FFF4E6" opacity=".7"/>
+  </svg>
+
+  <!-- moon + hanging baubles, top-right -->
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="bauble bauble--1"><span></span></div>
+    <div class="bauble bauble--2"><span></span></div>
+    <div class="bauble bauble--3"><span></span></div>
+  </div>
+
+  <div class="card">
+    <p class="card__eyebrow reveal">25 · 12 · 2026</p>
+    <h1 class="card__title reveal">
+      Merry Christmas<span class="js-name-comma"></span><br>
+      <em>&amp; a prosperous New Year</em>
+    </h1>
+
+    <div class="card__body" id="message">
+      <!-- filled by app.js -->
+    </div>
+
+    <p class="card__sign reveal">With love, always 🤍</p>
+
+    <div class="gift-wrap" id="giftWrap">
+      <button class="gift" id="giftBtn" type="button" disabled aria-describedby="giftLabel">
+        <svg class="gift__svg" viewBox="0 0 160 160" aria-hidden="true">
+          <g class="gift__box">
+            <rect x="22" y="70" width="116" height="80" rx="4" fill="#FFF4E6"/>
+            <rect x="72" y="70" width="16" height="80" fill="#F4C542"/>
+            <rect x="22" y="70" width="116" height="8" fill="#000" opacity=".08"/>
+          </g>
+          <g class="gift__lid">
+            <rect x="14" y="50" width="132" height="24" rx="4" fill="#FFF4E6"/>
+            <rect x="72" y="50" width="16" height="24" fill="#F4C542"/>
+            <path d="M80 50c-10-22-38-26-38-10 0 10 22 12 38 10Z" fill="#F4C542"/>
+            <path d="M80 50c10-22 38-26 38-10 0 10-22 12-38 10Z" fill="#F4C542"/>
+            <circle cx="80" cy="48" r="7" fill="#E0AE2A"/>
+          </g>
+        </svg>
+        <span class="gift__label" id="giftLabel">Accept my little gift</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ SCENE 3: PRANK ============ -->
+<section class="scene scene--prank" id="prank" aria-label="Your gift" hidden>
+  <div class="prank__cat">
+    <img src="assets/cat.jpg" alt="A cat laughing and pointing at you" width="360" height="360">
+    <div class="bubble" aria-hidden="true">SINGLE!! 😹</div>
+  </div>
+
+  <div class="prank__copy">
+    <p class="prank__wait">Wait<span class="js-name-comma"></span>…</p>
+    <h2 class="prank__title" aria-label="Yet another Christmas and you're still single.">
+      <span>Yet</span> <span>another</span> <span>Christmas</span> <span>and</span> <span>you're</span> <span>still</span> <mark>single.</mark>
+    </h2>
+    <ul class="prank__list">
+      <li>No matching pyjamas.</li>
+      <li>No “Merry Christmas, babe” text.</li>
+      <li>Nobody under the mistletoe.</li>
+      <li>Nothing. Absolutely nothing.</li>
+    </ul>
+    <p class="prank__verdict">You are very, <em>very</em> much single.</p>
+    <p class="prank__sub">Try again next year 💔</p>
+
+    <div class="prank__actions">
+      <button class="btn btn--ink" id="shareBtn" type="button">Prank another single friend</button>
+      <button class="btn btn--ghost" id="replayBtn" type="button">Okay, I deserved that</button>
+    </div>
+    <p class="prank__toast" id="toast" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<button class="mute" id="muteBtn" type="button" aria-label="Mute music" aria-pressed="false" hidden>
+  <svg class="mute__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+  <svg class="mute__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<audio id="songCard" src="assets/jingle-bell-rock.mp3" preload="auto" loop></audio>
+<audio id="songPrank" src="assets/single-bells.mp3" preload="auto" loop></audio>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -12,6 +12,12 @@
     love:      { name: "Love" },
     hackangel: { name: "HackAngel" },
     iwinosa:   { name: "Iwinosa", cousin: true },
+    chioma:    { name: "Chioma" },
+    nazo:      { name: "Nazo" },
+    juliana:   { name: "Juliana" },
+    mitchelle: { name: "Mitchelle" },
+    uche:      { name: "Uche" },
+    promise:   { name: "Promise" },
   };
 
   const MESSAGE = {

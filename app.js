@@ -18,6 +18,8 @@
     mitchelle: { name: "Mitchelle" },
     uche:      { name: "Uche" },
     promise:   { name: "Promise" },
+    lauretta:  { name: "Lauretta" },
+    blossom:   { name: "Blossom" },
   };
 
   const MESSAGE = {

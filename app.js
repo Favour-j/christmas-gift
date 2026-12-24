@@ -20,6 +20,7 @@
     promise:   { name: "Promise" },
     lauretta:  { name: "Lauretta" },
     blossom:   { name: "Blossom" },
+    kraven:    { name: "Kraven" },
   };
 
   const MESSAGE = {
